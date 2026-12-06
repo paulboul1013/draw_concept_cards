@@ -1,0 +1,11 @@
+{
+  "type": "points",
+  "title": "每點都附小圖的知識點卡",
+  "highlight": "小圖",
+  "subtitle": "自我測試：points 的 tech 欄位",
+  "points": [
+    { "heading": "內容變雜湊", "color": "blue", "tech": "a.svg", "lines": ["同樣的內容，", "永遠得到同樣的雜湊。"] },
+    { "heading": "再算一次", "color": "mint", "tech": "a.svg", "lines": ["換一台電腦算，", "結果還是一樣。"] }
+  ],
+  "body": "這張卡只用來確認知識點小圖能正常排版，且不會觸發 shallow 警告。"
+}

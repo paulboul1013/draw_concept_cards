@@ -158,8 +158,9 @@ function points(card, dir, file) {
   const cells = pts.map((p, i) => {
     const where = `${file} 第 ${i + 1} 點`;
     const code = lines(p.code).map((c) => `<div class="p-code" data-fit="x" data-oneline data-name="第 ${i + 1} 點">${sansArrows(md(c))}</div>`).join("");
-    return `<div class="point c-${color(p.color, file)}" data-fit data-name="第 ${i + 1} 點">
+    return `<div class="point c-${color(p.color, file)}${p.tech ? " has-svg" : ""}" data-fit data-name="第 ${i + 1} 點">
       <div class="p-head" data-fit="x" data-oneline data-name="第 ${i + 1} 點">${p.icon ? `<span class="p-icon">${esc(p.icon)}</span>` : ""}<span>${md(need(p, "heading", where))}</span></div>
+      ${p.tech ? `<div class="svgbox p-svg" data-name="第 ${i + 1} 點小圖">${loadSvg(p.tech, dir, where)}</div>` : ""}
       <div class="p-lines">${lines(need(p, "lines", where)).map((l) => `<div>${md(l)}</div>`).join("")}</div>${code}</div>`;
   }).join("");
   return `<section class="canvas">
@@ -168,7 +169,29 @@ function points(card, dir, file) {
   </section>`;
 }
 
-const BUILDERS = { concept, compare, flow, points };
+// 終端機卡：真實指令輸出 + 逐行編號註解
+function terminal(card, dir, file) {
+  const out = need(card, "output", file).map((o) => (typeof o === "string" ? { text: o } : o));
+  const notes = need(card, "notes", file);
+  const marks = new Set(out.filter((o) => o.mark != null).map((o) => String(o.mark)));
+  for (const n of notes) {
+    if (!marks.has(String(n.mark))) throw new CardError(`${file}：註解 ${n.mark} 在輸出裡找不到對應的 mark`);
+  }
+  const badge = (m) => `<span class="mk">${esc(m)}</span>`;
+  const rows = out.map((o) => `<div class="t-row${o.hl ? " hl" : ""}"><span class="t-gut">${o.mark != null ? badge(o.mark) : ""}</span><span class="t-line" data-fit="x" data-name="終端機輸出">${esc(o.text) || "&nbsp;"}</span></div>`).join("");
+  const cols = notes.length > 2 ? 2 : notes.length;
+  const noteHtml = notes.map((n) => `<div class="note-item" data-fit data-name="註解 ${esc(n.mark)}">${badge(n.mark)}<div><div class="n-title" data-fit="x" data-oneline data-name="註解 ${esc(n.mark)}">${md(need(n, "title", `${file} 註解 ${n.mark}`))}</div><div class="n-lines">${lines(n.lines).map((l) => `<div>${md(l)}</div>`).join("")}</div></div></div>`).join("");
+  return `<section class="canvas term-canvas">
+    <div class="terminal" data-fit data-name="終端機">
+      <div class="t-bar"><i></i><i></i><i></i></div>
+      <div class="t-row t-cmd"><span class="t-gut"></span><span class="t-line" data-fit="x" data-name="指令"><span class="t-prompt">${esc(card.prompt || "$")}</span> ${esc(need(card, "command", file))}</span></div>
+      ${rows}
+    </div>
+    <div class="notes" style="grid-template-columns:repeat(${cols}, minmax(0, 1fr))">${noteHtml}</div>
+  </section>`;
+}
+
+const BUILDERS = { concept, compare, flow, points, terminal };
 
 export function buildHtml(card, { dir, file }) {
   const build = BUILDERS[card.type];

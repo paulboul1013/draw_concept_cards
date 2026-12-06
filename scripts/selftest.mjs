@@ -36,6 +36,9 @@ for (const d of fs.readdirSync(examples).sort()) {
   }
 }
 
+const pts = run(path.join(ROOT, "tests/points-svg/card.json")).filter((i) => i.level !== "info");
+check(pts.length === 0, `tests/points-svg 沒有錯誤或警告${pts.length ? `（實際：${pts.map((i) => `${i.kind} ${i.msg}`).join("；")}）` : ""}`);
+
 const broken = run(path.join(ROOT, "tests/broken/card.json"));
 const kinds = new Set(broken.map((i) => i.kind));
 const expected = {

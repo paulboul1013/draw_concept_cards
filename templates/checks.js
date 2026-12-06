@@ -12,7 +12,7 @@ window.__runChecks = async function () {
     const t = snippet(el);
     return (host ? host.dataset.name : "") + (t ? `「${t}」` : "");
   };
-  const SMALL = "[data-small], .label, .section, .pageno, .foot, .badge, .num, .note, .lk-title, .sm";
+  const SMALL = "[data-small], .label, .section, .pageno, .foot, .badge, .num, .note, .lk-title, .sm, .mk";
 
   // 1. HTML 容器內容超出
   for (const el of document.querySelectorAll("[data-fit]")) {
@@ -157,13 +157,25 @@ window.__runChecks = async function () {
       if (!q.width && !q.height) continue;
       l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom);
     }
-    const used = ((r - l) * (b - t)) / (box.width * box.height);
+    // 分母是 viewBox 等比縮放後實際畫出的範圍，不含 meet 留下的上下或左右空白
+    const vb = svg.viewBox.baseVal;
+    const k = vb && vb.width ? Math.min(box.width / vb.width, box.height / vb.height) : 1;
+    const area = vb && vb.width ? vb.width * k * vb.height * k : box.width * box.height;
+    const used = ((r - l) * (b - t)) / area;
     if (used < 0.5) {
       add("warn", "sparse", host ? host.dataset.name : "技術圖",
         `圖只用了圖框 ${Math.round(used * 100)}% 的面積，補上輸入、輸出或對照，或縮小 viewBox`);
     }
   }
 
+  if (type === "points") {
+    const all = document.querySelectorAll(".point");
+    const withSvg = document.querySelectorAll(".point .svgbox");
+    if (withSvg.length < Math.ceil(all.length / 2)) {
+      add("warn", "shallow", "知識點",
+        `${all.length} 點裡只有 ${withSvg.length} 點有圖；只有文字和圖示學不到內部。每點補一張小圖（tech），或把有機制的點拆成概念卡`);
+    }
+  }
   for (const pt of document.querySelectorAll(".point")) {
     const inner = pt.clientHeight - 36;
     const used = [...pt.children].reduce((n, c) => n + c.getBoundingClientRect().height, 0);

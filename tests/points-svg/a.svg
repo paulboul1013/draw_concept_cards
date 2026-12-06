@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 400 76">
+  <rect x="10" y="30" width="120" height="56" rx="10" class="box f-white"/>
+  <text x="70" y="67" font-size="26" class="mono b" text-anchor="middle">v1</text>
+  <line x1="132" y1="58" x2="250" y2="58" class="line" marker-end="url(#arrow)"/>
+  <rect x="256" y="30" width="134" height="56" rx="28" class="box f-mint"/>
+  <text x="323" y="67" font-size="26" class="mono b" text-anchor="middle">2139d8b</text>
+</svg>

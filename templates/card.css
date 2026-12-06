@@ -34,7 +34,7 @@ body { font-family: var(--sans); color: var(--ink); font-feature-settings: "chws
 }
 
 /* 行內標記 */
-code { font-family: var(--mono); font-size: 1em; font-weight: inherit; }
+code { font-family: var(--mono); font-size: 1em; font-weight: inherit; white-space: pre; }
 .sans, code .sans { font-family: var(--sans); }
 strong { font-weight: 700; }
 
@@ -146,6 +146,37 @@ h1 mark {
 }
 .p-lines + .p-code { margin-top: auto; }
 .p-code + .p-code { margin-top: 6px; }
+
+.point.has-svg .p-lines { margin-top: 6px; }
+.p-svg { margin-top: 8px; min-height: 120px; }
+
+/* 終端機卡 */
+.term-canvas { flex-direction: column; gap: 22px; }
+.terminal {
+  flex: 0 1 auto; min-height: 0; overflow: hidden;
+  background: #26262C; color: #F2EFE6; border: 3px solid var(--ink); border-radius: 16px;
+  box-shadow: 8px 8px 0 var(--ink); padding: 14px 24px 18px;
+  font-family: var(--mono); font-size: 26px; line-height: 1.55;
+}
+.t-bar { display: flex; gap: 8px; margin-bottom: 8px; }
+.t-bar i { width: 14px; height: 14px; border-radius: 50%; background: #FF6B5E; }
+.t-bar i:nth-child(2) { background: #FFC94D; } .t-bar i:nth-child(3) { background: #5ACB6E; }
+.t-row { display: flex; align-items: center; border-radius: 6px; }
+.t-row.hl { background: rgba(255, 216, 77, 0.22); }
+.t-gut { flex: 0 0 44px; display: flex; }
+.t-line { min-width: 0; white-space: pre; overflow: hidden; }
+.t-cmd .t-line { color: #FFD84D; font-weight: 700; }
+.t-prompt { color: #5ACB6E; }
+.mk {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 50%; background: var(--yellow); color: var(--ink);
+  border: 2px solid var(--ink); font-family: var(--mono); font-size: 22px; font-weight: 700; line-height: 1;
+}
+.notes { flex: 1 1 auto; min-height: 0; display: grid; gap: 14px 22px; align-content: start; }
+.note-item { display: flex; gap: 12px; min-width: 0; min-height: 0; overflow: hidden; }
+.note-item .mk { margin-top: 4px; }
+.n-title { font-size: 27px; font-weight: 700; line-height: 1.4; white-space: nowrap; overflow: hidden; }
+.n-lines { font-size: 26px; line-height: 1.5; color: var(--text-2); }
 
 /* 下段 */
 .body { margin-top: 30px; font-size: 30px; line-height: 1.55; flex: 0 0 auto; }
