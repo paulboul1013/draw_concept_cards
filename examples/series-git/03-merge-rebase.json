@@ -1,0 +1,47 @@
+{
+  "type": "compare",
+  "section": "Git 的歷史",
+  "stage": "機制",
+  "title": "Merge 與 Rebase",
+  "highlight": [
+    "Merge",
+    "Rebase"
+  ],
+  "subtitle": "支線怎麼接回主線",
+  "life": {
+    "items": [
+      {
+        "emoji": "🔀",
+        "name": "合流",
+        "color": "blue",
+        "line": "兩條路線在路口會合"
+      },
+      {
+        "emoji": "🧵",
+        "name": "重接",
+        "color": "apricot",
+        "line": "把支線重新接到最後面"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "name": "Merge",
+      "color": "blue",
+      "tech": "03-merge.svg"
+    },
+    {
+      "name": "Rebase",
+      "color": "apricot",
+      "tech": "03-rebase.svg"
+    }
+  ],
+  "body": [
+    "把 feature 接回 main：**Merge 多一個有兩個 parent 的 commit**，保留分岔；",
+    "**Rebase 把 D、E 重做成新 commit**，歷史變成一直線。"
+  ],
+  "example": [
+    "merge 後：`git cat-file -p HEAD` 有 2 行 `parent`",
+    "rebase 後：D、E 的 hash 從 `048b53c`、`689680f` 變成 `9695149`、`a75f67d`"
+  ]
+}

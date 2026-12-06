@@ -1,0 +1,36 @@
+{
+  "type": "concept",
+  "section": "Git 的歷史",
+  "stage": "直覺",
+  "title": "提交 Commit",
+  "highlight": "提交",
+  "subtitle": "像遊戲的存檔點",
+  "life": {
+    "emoji": "🎮💾",
+    "lines": [
+      "打到第 3 關先存檔",
+      "存檔記住整個進度",
+      "玩壞了就讀回存檔"
+    ],
+    "lookup": {
+      "title": "存檔列表",
+      "rows": [
+        "存檔 1：第 1 關",
+        "存檔 2：第 2 關",
+        {
+          "text": "存檔 3：第 3 關",
+          "highlight": true
+        }
+      ]
+    }
+  },
+  "tech": "01-commit.svg",
+  "body": [
+    "**commit** 是整個專案在某一刻的快照，加上作者、時間和訊息。",
+    "每個 commit 記住上一個（**parent**），串起來就是歷史。"
+  ],
+  "example": [
+    "`git log --oneline`",
+    "實測：`22d0513 C`、`7325ef3 B`、`724d87d A`，最新的在最上面"
+  ]
+}

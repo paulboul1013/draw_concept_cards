@@ -1,0 +1,31 @@
+{
+  "type": "concept",
+  "section": "Git 的歷史",
+  "stage": "細節",
+  "title": "用內容當名字",
+  "highlight": "內容",
+  "subtitle": "像指紋：內容一樣，指紋就一樣",
+  "life": {
+    "emoji": "🖐️🔍",
+    "lines": [
+      "一個人只有一種指紋",
+      "改一點點就完全不同",
+      "比對指紋就知道是誰"
+    ],
+    "lookup": {
+      "title": "所以",
+      "rows": [
+        "不用登記兩次"
+      ]
+    }
+  },
+  "tech": "06-hash.svg",
+  "body": [
+    "Git 用內容的 **SHA-1** 雜湊當物件名字：內容相同，名字就相同。",
+    "B 和 E 裡沒改過的 a.txt 因此共用同一個 blob，不會重複存。"
+  ],
+  "example": [
+    "`printf 'v1\\nv2\\n' | git hash-object --stdin` → `2139d8b…`",
+    "B 和 E 的 `git ls-tree` 都列出 `blob 2139d8b… a.txt`"
+  ]
+}

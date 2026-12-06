@@ -1,0 +1,32 @@
+{
+  "type": "concept",
+  "section": "Git 的歷史",
+  "stage": "細節",
+  "title": "物件 Objects",
+  "highlight": "物件",
+  "subtitle": "像存檔卡指向目錄，目錄再指向檔案",
+  "life": {
+    "emoji": "🗂️📄",
+    "lines": [
+      "存檔卡寫：目錄在哪",
+      "目錄列出每個檔案",
+      "檔案存真正的內容"
+    ],
+    "lookup": {
+      "title": "一層指一層",
+      "rows": [
+        "存檔 → 目錄",
+        "目錄 → 檔案"
+      ]
+    }
+  },
+  "tech": "05-objects.svg",
+  "body": [
+    "**commit** 指向一個 **tree**（目錄），tree 列出 **blob**（檔案內容）和子目錄。",
+    "三種物件都以內容的雜湊命名，存在 `.git/objects` 裡。"
+  ],
+  "example": [
+    "`git cat-file -p HEAD^{tree}`",
+    "→ `100644 blob 4b1d4d4… a.txt`：權限、型別、雜湊、檔名"
+  ]
+}

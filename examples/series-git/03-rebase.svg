@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482 226">
+<line x1="126" y1="70" x2="60" y2="70" class="line" marker-end="url(#arrow)"/>
+<line x1="246" y1="70" x2="176" y2="70" class="line" marker-end="url(#arrow)"/>
+<line x1="366" y1="70" x2="296" y2="70" class="line" marker-end="url(#arrow)"/>
+<line x1="132" y1="160" x2="53" y2="88" class="line dash" marker-end="url(#arrow)"/>
+<line x1="246" y1="176" x2="176" y2="176" class="line dash" marker-end="url(#arrow)"/>
+<circle cx="34" cy="70" r="22" class="box f-white"/><text x="34" y="79" font-size="26" class="b" text-anchor="middle">B</text>
+<circle cx="150" cy="70" r="22" class="box f-blue"/><text x="150" y="79" font-size="26" class="b" text-anchor="middle">C</text>
+<circle cx="270" cy="70" r="22" class="box f-apricot"/><text x="270" y="79" font-size="26" class="b" text-anchor="middle">D′</text>
+<circle cx="390" cy="70" r="22" class="box f-apricot"/><text x="390" y="79" font-size="26" class="b" text-anchor="middle">E′</text>
+<circle cx="150" cy="176" r="22" class="box f-white dash"/><text x="150" y="185" font-size="26" class="b faint" text-anchor="middle">D</text>
+<circle cx="270" cy="176" r="22" class="box f-white dash"/><text x="270" y="185" font-size="26" class="b faint" text-anchor="middle">E</text>
+<text x="310" y="186" font-size="26" class="muted">舊的沒人指了</text>
+<text x="276" y="130" font-size="26">新 hash，一直線</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 511">
+<rect x="10" y="20" width="120" height="86" rx="10" class="box f-white"/>
+<text x="30" y="54" font-size="26" class="mono">v1</text>
+<text x="30" y="90" font-size="26" class="mono">v2</text>
+<line x1="132" y1="63" x2="166" y2="63" class="line" marker-end="url(#arrow)"/>
+<rect x="170" y="33" width="130" height="60" rx="10" class="box f-purple"/>
+<text x="235" y="72" font-size="26" class="b" text-anchor="middle">SHA-1</text>
+<line x1="302" y1="63" x2="336" y2="63" class="line" marker-end="url(#arrow)"/>
+<rect x="340" y="37" width="170" height="52" rx="26" class="box f-mint"/>
+<text x="425" y="72" font-size="26" text-anchor="middle"><tspan class="mono b">2139d8b</tspan></text>
+<rect x="10" y="124" width="120" height="86" rx="10" class="box f-white"/>
+<text x="30" y="158" font-size="26" class="mono">v1</text>
+<text x="30" y="194" font-size="26" class="mono b">v3</text>
+<line x1="132" y1="167" x2="166" y2="167" class="line" marker-end="url(#arrow)"/>
+<rect x="170" y="137" width="130" height="60" rx="10" class="box f-purple"/>
+<text x="235" y="176" font-size="26" class="b" text-anchor="middle">SHA-1</text>
+<line x1="302" y1="167" x2="336" y2="167" class="line" marker-end="url(#arrow)"/>
+<rect x="340" y="141" width="170" height="52" rx="26" class="box f-apricot"/>
+<text x="425" y="176" font-size="26" text-anchor="middle"><tspan class="mono b">ee6b7d3</tspan></text>
+<text x="10" y="252" font-size="26" class="b">只改一行，雜湊整個不同</text>
+<line x1="10" y1="282" x2="618" y2="282" class="line thin dash" stroke="#C9C3B3"/>
+<rect x="10" y="312" width="220" height="54" rx="10" class="box f-white"/>
+<text x="120" y="348" font-size="26" text-anchor="middle">B 的 tree</text>
+<rect x="10" y="412" width="220" height="54" rx="10" class="box f-white"/>
+<text x="120" y="448" font-size="26" text-anchor="middle">E 的 tree</text>
+<line x1="232" y1="339" x2="352" y2="378" class="line" marker-end="url(#arrow)"/>
+<line x1="232" y1="439" x2="352" y2="402" class="line" marker-end="url(#arrow)"/>
+<rect x="356" y="362" width="230" height="56" rx="28" class="box f-mint"/>
+<text x="471" y="399" font-size="26" text-anchor="middle"><tspan class="mono b">blob 2139d8b</tspan></text>
+<text x="356" y="458" font-size="26" class="muted">同一份內容只存一次</text>
+</svg>

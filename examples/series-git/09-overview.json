@@ -1,0 +1,56 @@
+{
+  "type": "flow",
+  "section": "Git 的歷史",
+  "stage": "總覽",
+  "title": "從改檔到 commit，發生了什麼？",
+  "highlight": "發生了什麼",
+  "subtitle": "情境：在 main 分支上，剛改好 a.txt",
+  "steps": [
+    {
+      "icon": "✏️",
+      "action": "修改檔案",
+      "result": "工作目錄變了",
+      "color": "blue",
+      "note": "見 04"
+    },
+    {
+      "icon": "📥",
+      "action": "git add",
+      "result": "內容存成 blob",
+      "color": "blue",
+      "note": "見 05、06"
+    },
+    {
+      "icon": "🗂️",
+      "action": "更新暫存區",
+      "result": "記下 blob 的雜湊",
+      "color": "purple",
+      "note": "見 04"
+    },
+    {
+      "icon": "🌳",
+      "action": "建 tree",
+      "result": "照暫存區拍快照",
+      "color": "purple",
+      "note": "見 05"
+    },
+    {
+      "icon": "📝",
+      "action": "建 commit",
+      "result": "指向 tree 與 parent",
+      "color": "mint",
+      "note": "見 01"
+    },
+    {
+      "icon": "🔖",
+      "action": "移動分支",
+      "result": "main 指到新 commit",
+      "color": "mint",
+      "note": "見 02"
+    }
+  ],
+  "body": [
+    "前三步把內容放進物件庫，後三步把快照串進歷史。",
+    "分支往前移之後，`git log` 最上面就是新的 commit。"
+  ]
+}

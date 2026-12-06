@@ -1,0 +1,44 @@
+{
+  "type": "compare",
+  "section": "Git 的歷史",
+  "stage": "陷阱",
+  "title": "reset --hard 就救不回來？",
+  "highlight": "救不回來",
+  "subtitle": "常見誤解：commit 從 log 消失 = 永遠不見",
+  "life": {
+    "items": [
+      {
+        "emoji": "😱",
+        "name": "以為",
+        "color": "apricot",
+        "line": "讀檔蓋掉，進度全沒了"
+      },
+      {
+        "emoji": "🗂️",
+        "name": "實際",
+        "color": "mint",
+        "line": "自動備份還留著舊存檔"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "name": "以為",
+      "color": "apricot",
+      "tech": "07-assume.svg"
+    },
+    {
+      "name": "實際",
+      "color": "mint",
+      "tech": "07-actual.svg"
+    }
+  ],
+  "body": [
+    "reset 只把分支指標移回 B，D、E 還在物件庫裡，從 **reflog** 找回位置就好。",
+    "真正救不回來的是**還沒 commit 的修改**。"
+  ],
+  "example": [
+    "`git reset --hard HEAD~2` 之後，`git log -1` 顯示 B",
+    "`git reset --hard HEAD@{1}` 之後，又回到 E"
+  ]
+}

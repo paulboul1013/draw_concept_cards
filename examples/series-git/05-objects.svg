@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 511">
+<rect x="10" y="20" width="290" height="184" rx="12" class="box f-white"/>
+<rect x="10" y="20" width="290" height="48" rx="12" class="box f-blue"/>
+<text x="155" y="53" font-size="26" text-anchor="middle"><tspan class="mono b">commit 22d0513</tspan></text>
+<rect x="14" y="80" width="282" height="42" class="f-purple"/>
+<text x="26" y="110" font-size="26"><tspan class="mono b">tree a5a7da2</tspan></text>
+<text x="26" y="152" font-size="26"><tspan class="mono">parent 7325ef3</tspan></text>
+<text x="26" y="190" font-size="26" class="muted">訊息：C</text>
+<path d="M298 101H318V145H334" class="line" marker-end="url(#arrow)"/>
+<rect x="338" y="120" width="280" height="146" rx="12" class="box f-white"/>
+<rect x="338" y="120" width="280" height="48" rx="12" class="box f-purple"/>
+<text x="478" y="153" font-size="26" text-anchor="middle"><tspan class="mono b">tree a5a7da2</tspan></text>
+<rect x="342" y="180" width="272" height="76" class="f-mint"/>
+<text x="354" y="210" font-size="26"><tspan class="mono b">blob 4b1d4d4</tspan></text>
+<text x="354" y="246" font-size="26">名稱：a.txt</text>
+<line x1="478" y1="268" x2="478" y2="300" class="line" marker-end="url(#arrow)"/>
+<rect x="338" y="304" width="280" height="172" rx="12" class="box f-white"/>
+<rect x="338" y="304" width="280" height="48" rx="12" class="box f-mint"/>
+<text x="478" y="337" font-size="26" text-anchor="middle"><tspan class="mono b">blob 4b1d4d4</tspan></text>
+<text x="358" y="390" font-size="26" class="mono">v1</text>
+<text x="358" y="424" font-size="26" class="mono">v2</text>
+<text x="358" y="458" font-size="26" class="mono">v3</text>
+<line x1="155" y1="206" x2="155" y2="244" class="line" marker-end="url(#arrow)"/>
+<rect x="10" y="248" width="318" height="48" rx="12" class="box f-white"/>
+<text x="169" y="281" font-size="26" text-anchor="middle"><tspan class="mono">commit 7325ef3</tspan>（B）</text>
+<text x="10" y="360" font-size="26" class="muted">存放位置：</text>
+<text x="10" y="400" font-size="26"><tspan class="mono b">.git/objects/22/</tspan></text>
+<text x="10" y="436" font-size="26"><tspan class="mono b">d0513c11105c…</tspan></text>
+<text x="10" y="476" font-size="26" class="muted">檔名就是雜湊</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 400">
+<text x="10" y="36" font-size="26" class="b">每個 commit 存一份完整快照</text>
+<rect x="10" y="64" width="180" height="220" rx="12" class="box f-white"/>
+<rect x="10" y="64" width="180" height="48" rx="12" class="box f-blue"/>
+<text x="100" y="97" font-size="26" text-anchor="middle"><tspan class="b">A</tspan> <tspan class="mono">724d87d</tspan></text>
+<text x="30" y="148" font-size="26" class="muted">a.txt</text>
+<text x="30" y="186" font-size="26" class="mono">v1</text>
+<rect x="224" y="64" width="180" height="220" rx="12" class="box f-white"/>
+<rect x="224" y="64" width="180" height="48" rx="12" class="box f-blue"/>
+<text x="314" y="97" font-size="26" text-anchor="middle"><tspan class="b">B</tspan> <tspan class="mono">7325ef3</tspan></text>
+<text x="244" y="148" font-size="26" class="muted">a.txt</text>
+<text x="244" y="186" font-size="26" class="mono">v1</text>
+<text x="244" y="220" font-size="26" class="mono b">v2</text>
+<rect x="438" y="64" width="180" height="220" rx="12" class="box f-white"/>
+<rect x="438" y="64" width="180" height="48" rx="12" class="box f-apricot"/>
+<text x="528" y="97" font-size="26" text-anchor="middle"><tspan class="b">C</tspan> <tspan class="mono">22d0513</tspan></text>
+<text x="458" y="148" font-size="26" class="muted">a.txt</text>
+<text x="458" y="186" font-size="26" class="mono">v1</text>
+<text x="458" y="220" font-size="26" class="mono">v2</text>
+<text x="458" y="254" font-size="26" class="mono b">v3</text>
+<line x1="222" y1="174" x2="196" y2="174" class="line" marker-end="url(#arrow)"/>
+<line x1="436" y1="174" x2="410" y2="174" class="line" marker-end="url(#arrow)"/>
+<text x="10" y="336" font-size="26">箭頭指向 <tspan class="b">parent</tspan>：上一個存檔是誰</text>
+<text x="10" y="382" font-size="26" class="muted">任何一個 commit 都能還原整個專案</text>
+</svg>

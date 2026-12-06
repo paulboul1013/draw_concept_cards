@@ -1,0 +1,31 @@
+{
+  "type": "concept",
+  "section": "Git 的歷史",
+  "stage": "細節",
+  "title": "工作目錄、暫存區、儲存庫",
+  "highlight": "暫存區",
+  "subtitle": "像先勾選要存的項目，再按下存檔",
+  "life": {
+    "emoji": "🎒✅💾",
+    "lines": [
+      "改了裝備（還沒存）",
+      "勾選要寫進存檔的",
+      "按下存檔才算數"
+    ],
+    "lookup": {
+      "title": "沒勾的",
+      "rows": [
+        "這次不會被存"
+      ]
+    }
+  },
+  "tech": "04-areas.svg",
+  "body": [
+    "**暫存區**（index）是下一個 commit 的草稿：`git add` 把檔案內容放進去，",
+    "`git commit` 再把整個暫存區拍成快照，所以可以只提交一部分修改。"
+  ],
+  "example": [
+    "改完 a.txt：`git status --short` → ` M a.txt`",
+    "`git add a.txt` 之後 → `M  a.txt`，M 從第 2 欄移到第 1 欄"
+  ]
+}

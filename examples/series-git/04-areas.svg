@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 511">
+<rect x="10" y="40" width="190" height="252" rx="12" class="box f-white"/>
+<rect x="10" y="40" width="190" height="48" rx="12" class="box f-blue"/>
+<text x="105" y="73" font-size="26" class="b" text-anchor="middle">工作目錄</text>
+<text x="30" y="124" font-size="26" class="muted">a.txt</text>
+<text x="30" y="162" font-size="26" class="mono">v1</text>
+<text x="30" y="196" font-size="26" class="mono">v2</text>
+<text x="30" y="230" font-size="26" class="mono">v3</text>
+<text x="30" y="264" font-size="26" class="mono b">v4</text>
+<rect x="219" y="40" width="190" height="252" rx="12" class="box f-white"/>
+<rect x="219" y="40" width="190" height="48" rx="12" class="box f-purple"/>
+<text x="314" y="73" font-size="26" class="b" text-anchor="middle">暫存區</text>
+<text x="239" y="124" font-size="26" class="muted">a.txt</text>
+<text x="239" y="162" font-size="26" class="mono">v1</text>
+<text x="239" y="196" font-size="26" class="mono">v2</text>
+<text x="239" y="230" font-size="26" class="mono">v3</text>
+<rect x="428" y="40" width="190" height="252" rx="12" class="box f-white"/>
+<rect x="428" y="40" width="190" height="48" rx="12" class="box f-mint"/>
+<text x="523" y="73" font-size="26" class="b" text-anchor="middle">儲存庫</text>
+<text x="448" y="124" font-size="26" class="muted">a.txt</text>
+<text x="448" y="162" font-size="26" class="mono">v1</text>
+<text x="448" y="196" font-size="26" class="mono">v2</text>
+<text x="448" y="230" font-size="26" class="mono">v3</text>
+<text x="10" y="30" font-size="26" class="muted">改了 a.txt、還沒 add 的時候：</text>
+<path d="M95 294V330H290V298" class="line" marker-end="url(#arrow)"/>
+<path d="M338 294V330H523V298" class="line" marker-end="url(#arrow)"/>
+<text x="192" y="366" font-size="26" class="mono b" text-anchor="middle">git add</text>
+<text x="430" y="366" font-size="26" class="mono b" text-anchor="middle">git commit</text>
+<rect x="4" y="400" width="620" height="44" rx="8" class="f-blue"/>
+<text x="22" y="431" font-size="26" style="white-space:pre"><tspan class="mono b"> M a.txt</tspan>  第 2 欄 M：改了，還沒 add</text>
+<rect x="4" y="452" width="620" height="44" rx="8" class="f-purple"/>
+<text x="22" y="483" font-size="26" style="white-space:pre"><tspan class="mono b">M  a.txt</tspan>  第 1 欄 M：add 了，還沒 commit</text>
+</svg>

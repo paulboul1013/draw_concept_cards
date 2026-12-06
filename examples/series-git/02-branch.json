@@ -1,0 +1,31 @@
+{
+  "type": "concept",
+  "section": "Git 的歷史",
+  "stage": "機制",
+  "title": "分支 Branch",
+  "highlight": "分支",
+  "subtitle": "像貼在存檔上的名字標籤",
+  "life": {
+    "emoji": "🔖💾",
+    "lines": [
+      "存檔欄位貼上名字",
+      "「主線」貼在最新進度",
+      "存新檔時標籤往前移"
+    ],
+    "lookup": {
+      "title": "標籤只是一張紙",
+      "rows": [
+        "不會複製存檔"
+      ]
+    }
+  },
+  "tech": "02-branch.svg",
+  "body": [
+    "**分支**只是指向某個 commit 的名字，**HEAD** 記住你現在站在哪個分支。",
+    "提交時，目前分支的指標往前移到新的 commit。"
+  ],
+  "example": [
+    "`cat .git/refs/heads/feature` → `689680f5…`，整個檔案只有 41 bytes",
+    "`cat .git/HEAD` → `ref: refs/heads/main`"
+  ]
+}

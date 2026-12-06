@@ -1,0 +1,65 @@
+{
+  "type": "terminal",
+  "section": "Git 的歷史",
+  "stage": "實戰",
+  "title": "讀懂 git log --graph",
+  "highlight": "讀懂",
+  "subtitle": "用文字畫出來的分支圖",
+  "command": "git log --oneline --graph --all --decorate",
+  "output": [
+    {
+      "text": "* 689680f (feature) E",
+      "mark": 1
+    },
+    "* 048b53c D",
+    {
+      "text": "| * 22d0513 (HEAD -> main) C",
+      "mark": 2,
+      "hl": true
+    },
+    {
+      "text": "|/",
+      "mark": 3
+    },
+    {
+      "text": "* 7325ef3 B",
+      "mark": 4
+    },
+    "* 724d87d A"
+  ],
+  "notes": [
+    {
+      "mark": 1,
+      "title": "* 是一個 commit",
+      "lines": [
+        "由上到下，新的在上面。",
+        "左邊的線就是 parent 關係。"
+      ]
+    },
+    {
+      "mark": 2,
+      "title": "括號是指標",
+      "lines": [
+        "HEAD 指著 main，",
+        "main 指著 C。"
+      ]
+    },
+    {
+      "mark": 3,
+      "title": "|/ 是分岔點",
+      "lines": [
+        "C 和 D 都從 B 長出來，",
+        "兩條線在這裡合回一條。"
+      ]
+    },
+    {
+      "mark": 4,
+      "title": "短 hash 和訊息",
+      "lines": [
+        "7325ef3 是 B 的前 7 碼，",
+        "可以直接拿來 switch 或 reset。"
+      ]
+    }
+  ],
+  "body": "對照第 2 張的圖：每個 `*` 是一個圓點，每條線是一個 parent 箭頭。"
+}
