@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "section": "虛擬記憶體",
+  "stage": "機制",
+  "title": "分頁 Paging",
+  "highlight": "分頁",
+  "subtitle": "櫃台的帳本：頁號換成頁框",
+  "life": {
+    "emoji": "🛎️🔑",
+    "lines": ["你：「我住 2 號房」", "櫃台翻對照表", "帶你走到 7 號房"],
+    "lookup": { "title": "對照表", "rows": ["1 → 4", { "text": "2 → 7", "highlight": true }] }
+  },
+  "tech": "02-paging.svg",
+  "body": [
+    "記憶體切成固定大小的**頁**。MMU 用位址前段的頁號查頁表，換成**實體頁框**，",
+    "後段位移照抄。翻譯以頁為單位，頁表才不用替每個位元組各記一筆。"
+  ],
+  "example": [
+    "頁大小 4 KiB：`0x2ABC` → 頁號 2、位移 `0xABC`",
+    "頁表 2 → 7，實體位址 = `7×0x1000 + 0xABC = 0x7ABC`"
+  ]
+}
