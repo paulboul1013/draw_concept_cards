@@ -26,10 +26,14 @@ const check = (ok, msg) => { console.log(`${ok ? "✓" : "✗"} ${msg}`); if (!o
 
 const examples = path.join(ROOT, "examples");
 for (const d of fs.readdirSync(examples).sort()) {
-  const card = path.join(examples, d, "card.json");
-  if (!fs.existsSync(card)) continue;
-  const issues = run(card).filter((i) => i.level !== "info");
-  check(issues.length === 0, `examples/${d} 沒有錯誤或警告${issues.length ? `（實際：${issues.map((i) => i.kind).join("、")}）` : ""}`);
+  const dir = path.join(examples, d);
+  const single = path.join(dir, "card.json");
+  const cards = fs.existsSync(single) ? [single]
+    : fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort().map((f) => path.join(dir, f));
+  for (const card of cards) {
+    const issues = run(card).filter((i) => i.level !== "info");
+    check(issues.length === 0, `examples/${d}/${path.basename(card)} 沒有錯誤或警告${issues.length ? `（實際：${issues.map((i) => i.kind).join("、")}）` : ""}`);
+  }
 }
 
 const broken = run(path.join(ROOT, "tests/broken/card.json"));

@@ -35,13 +35,21 @@ body { font-family: var(--sans); color: var(--ink); font-feature-settings: "chws
 
 /* 行內標記 */
 code { font-family: var(--mono); font-size: 1em; font-weight: inherit; }
-code .sans { font-family: var(--sans); }
+.sans, code .sans { font-family: var(--sans); }
 strong { font-weight: 700; }
 
 /* 頁首 */
 .top { display: flex; justify-content: space-between; align-items: baseline; height: 34px; margin-bottom: 8px; }
 .section { font-size: 22px; font-weight: 700; color: var(--muted); }
-.pageno { font-family: var(--mono); font-size: 22px; color: var(--muted); }
+.pageno { font-family: var(--mono); font-size: 22px; color: var(--muted); display: flex; align-items: center; gap: 14px; }
+.stage {
+  display: inline-block; margin-right: 12px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--yellow); color: var(--ink); font-size: 22px; line-height: 1.45;
+}
+.dots { display: flex; gap: 6px; }
+.dots i { display: block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--muted); }
+.dots i.done { background: var(--muted); }
+.dots i.now { background: var(--ink); border-color: var(--ink); width: 28px; border-radius: 6px; }
 
 /* 標題 */
 h1 {
@@ -122,6 +130,22 @@ h1 mark {
 .conn svg { width: 40px; height: 22px; }
 .conn.left svg { transform: scaleX(-1); }
 .conn.down svg { transform: rotate(90deg); }
+
+/* 知識點卡 */
+.points { flex: 1 1 auto; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); gap: 20px; }
+.point {
+  min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column;
+  border: 3px solid var(--ink); border-radius: 16px; padding: 18px 22px;
+}
+.p-head { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 700; line-height: 1.35; white-space: nowrap; overflow: hidden; }
+.p-icon { font-size: 40px; line-height: 1; }
+.p-lines { font-size: 26px; line-height: 1.55; margin-top: 10px; }
+.p-code {
+  margin-top: auto; padding: 4px 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.75);
+  font-family: var(--mono); font-size: 26px; line-height: 1.5; white-space: nowrap; overflow: hidden;
+}
+.p-lines + .p-code { margin-top: auto; }
+.p-code + .p-code { margin-top: 6px; }
 
 /* 下段 */
 .body { margin-top: 30px; font-size: 30px; line-height: 1.55; flex: 0 0 auto; }

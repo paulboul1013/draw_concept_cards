@@ -137,7 +137,60 @@ window.__runChecks = async function () {
     }
   }
 
-  // 5. 版面整體
+  // 5. 內容太少
+  const type = document.querySelector(".page").dataset.type;
+  const bodyText = (document.querySelector(".body")?.textContent || "").trim();
+  if (bodyText.length < 20) add("warn", "sparse", "正文", `只有 ${bodyText.length} 字，至少寫出「是什麼」和「為什麼」兩句`);
+  if ((type === "concept" || type === "compare") && !document.querySelector(".example")) {
+    add("warn", "sparse", "範例列", "概念卡與比較卡要有能手算、觀察或執行的範例");
+  }
+  for (const svg of document.querySelectorAll(".svgbox > svg")) {
+    const host = svg.closest("[data-name]");
+    const box = svg.getBoundingClientRect();
+    const items = [...svg.querySelectorAll("text, rect, circle, ellipse, path, line, polyline, polygon")]
+      .filter((el) => !el.closest("defs, marker, [data-ok]"));
+    if (!items.length) continue;
+    let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
+    for (const el of items) {
+      const q = el.getBoundingClientRect();
+      if (!q.width && !q.height) continue;
+      l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom);
+    }
+    const used = ((r - l) * (b - t)) / (box.width * box.height);
+    if (used < 0.5) {
+      add("warn", "sparse", host ? host.dataset.name : "技術圖",
+        `圖只用了圖框 ${Math.round(used * 100)}% 的面積，補上輸入、輸出或對照，或縮小 viewBox`);
+    }
+  }
+
+  for (const pt of document.querySelectorAll(".point")) {
+    const inner = pt.clientHeight - 36;
+    const used = [...pt.children].reduce((n, c) => n + c.getBoundingClientRect().height, 0);
+    if (inner > 0 && used / inner < 0.55) {
+      add("warn", "sparse", where(pt.querySelector(".p-head") || pt),
+        `格子只填了 ${Math.round((used / inner) * 100)}%，補一行原因、例子或指令`);
+    }
+  }
+
+  // 6. 孤字：多行文字的最後一行只剩一兩個字
+  const ORPHAN = ".body > div, .p-lines > div, .step .result, .step .note, .item .line, .lines > div, .ex-lines > div";
+  for (const el of document.querySelectorAll(ORPHAN)) {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const rects = [...range.getClientRects()].filter((r) => r.width > 0);
+    if (!rects.length) continue;
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    const lastTop = Math.max(...rects.map((r) => r.top));
+    const firstTop = Math.min(...rects.map((r) => r.top));
+    if (lastTop - firstTop < fs * 0.8) continue;
+    const last = rects.filter((r) => lastTop - r.top < fs * 0.5);
+    const w = Math.max(...last.map((r) => r.right)) - Math.min(...last.map((r) => r.left));
+    if (w < fs * 2.6) {
+      add("warn", "orphan", where(el), `最後一行只剩約 ${Math.max(1, Math.round(w / fs))} 個字，改寫或手動斷行`);
+    }
+  }
+
+  // 7. 版面整體
   const canvas = document.querySelector(".canvas");
   if (canvas && canvas.getBoundingClientRect().height < 400) {
     add("warn", "squeeze", "中央畫布", `只剩 ${Math.round(canvas.getBoundingClientRect().height)}px 高，正文或範例太長，考慮拆頁`);

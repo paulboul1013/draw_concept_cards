@@ -58,6 +58,7 @@ function collectCards(inputs) {
     let card;
     try { card = JSON.parse(fs.readFileSync(file, "utf8")); }
     catch (e) { throw new CardError(`${file}：JSON 格式錯誤（${e.message}）`); }
+    if (series) card.progress = { index: i, total: files.length };
     if (series && card.page == null) {
       const w = String(files.length).length < 2 ? 2 : String(files.length).length;
       card.page = `${String(i + 1).padStart(w, "0")} / ${String(files.length).padStart(w, "0")}`;

@@ -13,9 +13,11 @@ export class CardError extends Error {}
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 // 行內標記：`code` 用等寬字（其中的箭頭改回無襯線字），**粗體**
+const sansArrows = (s) => s.replace(/[→←↑↓⇒]/g, (a) => `<span class="sans">${a}</span>`);
+
 export function md(s) {
   return esc(s)
-    .replace(/`([^`]+)`/g, (_, c) => `<code>${c.replace(/[→←↑↓⇒]/g, (a) => `<span class="sans">${a}</span>`)}</code>`)
+    .replace(/`([^`]+)`/g, (_, c) => `<code>${sansArrows(c)}</code>`)
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
 }
 
@@ -58,9 +60,17 @@ function title(card, file) {
   return t;
 }
 
+function progress(card) {
+  const p = card.progress;
+  if (!p || p.total < 2) return "";
+  const dots = Array.from({ length: p.total }, (_, i) => `<i class="${i < p.index ? "done" : i === p.index ? "now" : ""}"></i>`).join("");
+  return `<span class="dots" aria-hidden="true">${dots}</span>`;
+}
+
 function head(card, file) {
-  const top = card.section || card.page
-    ? `<header class="top"><span class="section">${md(card.section || "")}</span><span class="pageno">${esc(card.page || "")}</span></header>`
+  const stage = card.stage ? `<span class="stage">${md(card.stage)}</span>` : "";
+  const top = card.section || card.page || card.stage
+    ? `<header class="top"><span class="section">${stage}${md(card.section || "")}</span><span class="pageno">${progress(card)}${esc(card.page || "")}</span></header>`
     : "";
   const sub = card.subtitle ? `<p class="subtitle" data-fit="x" data-name="副標">${md(card.subtitle)}</p>` : "";
   return `${top}<h1 data-fit="x" data-name="標題">${title(card, file)}</h1>${sub}`;
@@ -141,7 +151,24 @@ function flow(card, dir, file) {
   </section>`;
 }
 
-const BUILDERS = { concept, compare, flow };
+function points(card, dir, file) {
+  const pts = need(card, "points", file);
+  if (pts.length < 2 || pts.length > 4) throw new CardError(`${file}：知識點卡要 2–4 點，現在是 ${pts.length} 點`);
+  const cols = pts.length === 3 ? 3 : 2;
+  const cells = pts.map((p, i) => {
+    const where = `${file} 第 ${i + 1} 點`;
+    const code = lines(p.code).map((c) => `<div class="p-code" data-fit="x" data-oneline data-name="第 ${i + 1} 點">${sansArrows(md(c))}</div>`).join("");
+    return `<div class="point c-${color(p.color, file)}" data-fit data-name="第 ${i + 1} 點">
+      <div class="p-head" data-fit="x" data-oneline data-name="第 ${i + 1} 點">${p.icon ? `<span class="p-icon">${esc(p.icon)}</span>` : ""}<span>${md(need(p, "heading", where))}</span></div>
+      <div class="p-lines">${lines(need(p, "lines", where)).map((l) => `<div>${md(l)}</div>`).join("")}</div>${code}</div>`;
+  }).join("");
+  return `<section class="canvas">
+    <div class="panel full" data-name="重點"><div class="label">${esc(card.points_label || "重點")}</div>
+      <div class="points" style="grid-template-columns:repeat(${cols}, minmax(0, 1fr))">${cells}</div></div>
+  </section>`;
+}
+
+const BUILDERS = { concept, compare, flow, points };
 
 export function buildHtml(card, { dir, file }) {
   const build = BUILDERS[card.type];
@@ -152,6 +179,6 @@ export function buildHtml(card, { dir, file }) {
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#202024"/></marker>
 </defs></svg>
-<main class="page type-${card.type}">${head(card, file)}${main}${bottom(card)}</main>
+<main class="page type-${card.type}" data-type="${card.type}">${head(card, file)}${main}${bottom(card)}</main>
 <script>${CHECKS}</script></body></html>`;
 }
