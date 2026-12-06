@@ -13,7 +13,8 @@ export class CardError extends Error {}
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 // 行內標記：`code` 用等寬字（其中的箭頭改回無襯線字），**粗體**
-const sansArrows = (s) => s.replace(/[→←↑↓⇒]/g, (a) => `<span class="sans">${a}</span>`);
+// 箭頭與 ∞ 在等寬字型裡很小，一律改回無襯線字
+const sansArrows = (s) => s.replace(/[→←↑↓⇒∞]/g, (a) => `<span class="sans">${a}</span>`);
 
 export function md(s) {
   return esc(s)
@@ -200,7 +201,7 @@ export function buildHtml(card, { dir, file }) {
   return `<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>${esc(card.title || "")}</title>
 <style>${CSS}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#202024"/></marker>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#202024"/></marker>
 </defs></svg>
 <main class="page type-${card.type}" data-type="${card.type}">${head(card, file)}${main}${bottom(card)}</main>
 <script>${CHECKS}</script></body></html>`;

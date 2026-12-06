@@ -185,7 +185,7 @@ window.__runChecks = async function () {
     }
   }
 
-  // 6. 孤字：多行文字的最後一行只剩一兩個字
+  // 6. 孤字：多行文字的最後一行只剩三個字以內
   const ORPHAN = ".body > div, .p-lines > div, .step .result, .step .note, .item .line, .lines > div, .ex-lines > div";
   for (const el of document.querySelectorAll(ORPHAN)) {
     const range = document.createRange();
@@ -198,7 +198,7 @@ window.__runChecks = async function () {
     if (lastTop - firstTop < fs * 0.8) continue;
     const last = rects.filter((r) => lastTop - r.top < fs * 0.5);
     const w = Math.max(...last.map((r) => r.right)) - Math.min(...last.map((r) => r.left));
-    if (w < fs * 2.6) {
+    if (w < fs * 3.3) {
       add("warn", "orphan", where(el), `最後一行只剩約 ${Math.max(1, Math.round(w / fs))} 個字，改寫或手動斷行`);
     }
   }
