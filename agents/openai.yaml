@@ -1,0 +1,13 @@
+interface:
+  display_name: 方格紙技術圖解卡
+  short_description: 用生活類比、機制圖與具體範例，把技術概念畫成方格紙教學輪播卡
+  default_prompt: 用 $draw-concept-cards 把 Linux 的檔案描述符做成一張繁體中文教學圖卡。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
