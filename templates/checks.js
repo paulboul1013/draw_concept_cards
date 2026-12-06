@@ -129,7 +129,8 @@ window.__runChecks = async function () {
         add("error", "cross", name, `${kind}（<${shape.tagName}>）穿過「${snippet(texts[k])}」`);
       }
       for (const k of hit) crossed.add(k);
-      for (const k of near) tight.add(k);
+      // 圓形節點裡的短字（例如 commit 字母）本來就貼近圓周，不算太擠
+      if (!/^(circle|ellipse)$/.test(shape.tagName)) for (const k of near) tight.add(k);
     }
     for (const k of tight) {
       if (crossed.has(k)) continue;
