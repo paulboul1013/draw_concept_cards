@@ -1,0 +1,10 @@
+{
+  "type": "concept",
+  "title": "這是一個長到一定會超出頁面寬度的標題 Overflow Title",
+  "highlight": "標題",
+  "subtitle": "故意做壞的卡片，用來確認檢查抓得到問題",
+  "life": { "emoji": "🧪", "lines": ["這一行生活欄的文字太長了一定會被截斷", "正常"] },
+  "tech": "tech.svg",
+  "body": "正文正常。",
+  "example": "`這一行範例非常非常長，長到一定會超出範例列的寬度 0x1234567890ABCDEF 0x1234567890ABCDEF`"
+}

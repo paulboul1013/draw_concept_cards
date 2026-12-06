@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <text x="20" y="40" font-size="14">字太小</text>
+  <text x="20" y="120" font-size="28">箭頭穿過這段文字</text>
+  <line x1="10" y1="110" x2="300" y2="110" class="line"/>
+  <text x="20" y="200" font-size="28">重疊 A</text>
+  <text x="40" y="205" font-size="28">重疊 B</text>
+  <text x="520" y="300" font-size="28">超出圖框的文字</text>
+  <rect x="20" y="320" width="120" height="50" class="box f-blue"/>
+  <text x="80" y="355" font-size="28" text-anchor="middle">色塊太窄了</text>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "type": "flow",
+  "section": "網路",
+  "title": "輸入網址後，網頁怎麼出現？",
+  "highlight": "網頁怎麼出現",
+  "subtitle": "情境：第一次造訪 HTTPS 網站、沒有快取",
+  "steps": [
+    { "icon": "🔍", "action": "解析網址", "result": "拆出協定與網域", "color": "blue" },
+    { "icon": "📖", "action": "DNS 查詢", "result": "網域換成 IP", "color": "blue" },
+    { "icon": "🤝", "action": "TCP 連線", "result": "三向交握", "color": "mint" },
+    { "icon": "🔒", "action": "TLS 握手", "result": "協商加密金鑰", "color": "mint" },
+    { "icon": "📨", "action": "送出請求", "result": "`GET /` 拿回 HTML", "color": "apricot" },
+    { "icon": "🎨", "action": "畫出頁面", "result": "解析後渲染", "color": "apricot" }
+  ],
+  "body": "打開 DevTools 的 **Network** 分頁，點一筆請求的 Timing，就能看到 DNS、連線、TLS 與等待回應各花多久。",
+  "example": "`curl -v https://example.com` 會依序印出連線、TLS 握手與 HTTP 請求"
+}

@@ -1,0 +1,22 @@
+{
+  "type": "compare",
+  "section": "資料結構",
+  "title": "Stack 與 Queue",
+  "highlight": ["Stack", "Queue"],
+  "subtitle": "像疊盤子和排隊買票",
+  "life": {
+    "items": [
+      { "emoji": "🍽️", "name": "疊盤子", "color": "apricot", "line": "最後疊上的先拿走" },
+      { "emoji": "🎟️", "name": "排隊買票", "color": "blue", "line": "先來的先買到" }
+    ]
+  },
+  "rows": [
+    { "name": "Stack", "color": "apricot", "tech": "stack.svg" },
+    { "name": "Queue", "color": "blue", "tech": "queue.svg" }
+  ],
+  "body": "同樣依序放入 1、2、3：**Stack 先拿到最後放的 3**，**Queue 先拿到最早放的 1**。",
+  "example": [
+    "`push 1; push 2; push 3; pop` → 拿到 3",
+    "`enqueue 1; enqueue 2; enqueue 3; dequeue` → 拿到 1"
+  ]
+}

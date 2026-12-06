@@ -1,0 +1,20 @@
+{
+  "type": "concept",
+  "title": "分頁 Paging",
+  "highlight": "分頁",
+  "subtitle": "像旅館櫃台的房號對照表",
+  "life": {
+    "emoji": "🛎️🔑",
+    "lines": ["你：「我住 2 號房」", "櫃台翻對照表", "帶你走到 7 號房"],
+    "lookup": { "title": "對照表", "rows": ["1 → 4", { "text": "2 → 7", "highlight": true }] }
+  },
+  "tech": "tech.svg",
+  "body": [
+    "程式只看得到虛擬位址。MMU 用前段的**頁號**查行程的頁表，",
+    "換成**實體頁框**，後段位移照抄。每個行程有自己的頁表，互不干擾。"
+  ],
+  "example": [
+    "頁大小 4 KiB：`0x2ABC` → 頁號 2、位移 `0xABC`",
+    "頁表 2 → 7，實體位址 = `7×0x1000 + 0xABC = 0x7ABC`"
+  ]
+}
